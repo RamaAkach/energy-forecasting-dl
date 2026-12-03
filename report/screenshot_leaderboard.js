@@ -1,5 +1,5 @@
 // Real screenshots of the OPIM 5509 leaderboard for the report (re-run Thu Dec 3 / Fri Dec 4).
-// node report/screenshot_leaderboard.js  ->  report/figures/leaderboard_*.png
+// node report/screenshot_leaderboard.js  ->  report/figures/leaderboard_*.png, then: python report/build_report.py
 const { chromium } = require('playwright');
 const path = require('path');
 const URL = 'https://storage.googleapis.com/opim5509-dl-leaderboard-f26/index.html';
