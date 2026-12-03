@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Rama llama: final project report</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.7in; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.12; color: #111; margin: 0; }
+  h1 { font-size: 14pt; margin: 0 0 2pt 0; }
+  .sub { font-size: 10.5pt; color: #444; margin-bottom: 6pt; }
+  h2 { font-size: 12pt; margin: 6pt 0 1pt 0; }
+  p { margin: 0 0 3pt 0; text-align: left; }
+  .page1 { page-break-after: always; }
+  .links { font-size: 10pt; margin-top: 5pt; }
+  .appendix h2 { font-size: 13pt; margin-top: 0; }
+  .fig { page-break-inside: avoid; margin: 0 0 12pt 0; }
+  .fig img { max-width: 100%; display: block; margin: 0 auto 3pt auto; border: 1px solid #ddd; }
+  .fig .cap { font-size: 10pt; }
+  .half img { max-width: 70%; }
+  table { border-collapse: collapse; font-size: 9.5pt; margin: 2pt 0 4pt 0; width: 100%; }
+  th, td { border: 1px solid #bbb; padding: 2pt 4pt; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #eee; }
+  .tbl { page-break-inside: avoid; margin-bottom: 12pt; }
+  .tbl .cap { font-size: 10pt; font-weight: bold; margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+
+<div class="page1">
+<h1>Should Connecticut's grid operator trust my load forecast?</h1>
+<div class="sub">Rama llama (OPIM 5509 final project) &middot; live results as of Wed Dec 2, 6 PM</div>
+
+<p><b>Bottom line.</b> My model forecasts Connecticut's load for each of the next 24 hours, with a low and a high that
+should catch the actual load 8 hours in 10. In the live grading window it ranked <b>4th of 48</b> with a CRPS skill of
+<b>79.6%</b>, ahead of ISO New England's own forecast (71.1%) and the class median range (76.5%) (Figure 6). It is
+strongest a few hours ahead and weaker a day ahead.</p>
+
+<h2>My network</h2>
+<p>Every hour the model gets two inputs: the past week of load (168 hours, plus hour of day and day of week), and for
+each of the next 24 hours the HRRR weather forecast at Bradley (temperature, dew point, humidity, wind, cloud cover and
+sunlight), the calendar, and three "load anchors": the same hour yesterday, the same hour last week and the newest
+hour. A Conv1D and a GRU (128 units) read the past week, a second GRU walks through the next 24 hours, and Dense layers
+give the 10th, 50th and 90th percentile for each hour. Five such networks are averaged inside one Keras model. The
+loss is the pinball loss, which adds up to the leaderboard's CRPS. I trained on HRRR forecasts as they were really
+issued, not on the weather that happened, because live the model only ever sees a forecast. In Figure 1 the validation
+loss is lowest at epoch 9 and then rises while the training loss keeps falling (overfitting), so each network trains
+for 12 epochs. I widened the range until 80% of 2025 hours landed inside (widen 1.45, Figure 2). On 2025 the CRPS was
+58.6 MW (skill 0.762, 81% inside); on the 2026 holdout it was 69.0 MW (skill 0.741, 78.5% inside), versus 0.64 to 0.68
+for the course notebooks (Table 1). The live model is trained through Oct 2026, because the load drifts (more rooftop solar, more electric heat):
+training through 2025 instead of 2024 cut the Aug to Oct 2026 CRPS from 64.6 to 56.6 MW. Other ideas I tried are in Table 3.</p>
+
+<h2>Live results</h2>
+<p>In the grading window (Figure 6) my CRPS is 44.6 MW and 72% of hours landed inside my range, against 63.1 MW for
+ISO New England, 51.3 MW for the class median and 218.8 MW for same hour yesterday. Since Nov 21 my average miss is
+85 MW with a 253 MW wide range (ISO's average miss is 56 MW, but it gives no range). My live CRPS is lower than my 2026
+test (69.0) because the test year includes summer heat waves. The test already used real weather forecasts, so the
+weather forecast shows up somewhere else: one hour ahead my CRPS over the last two days was 35 MW, a day ahead it was
+56 MW (Figures 7 and 8). During the week I only changed settings, never the network: a narrower range, then pooling
+the three newest HRRR runs after one bad run, then the width back to 1.2 when coverage fell to 72% (notebook Parts 10 to 13).</p>
+
+<h2>What drives it and where it fails</h2>
+<p>Shuffling temperature or dew point makes the CRPS about 200 MW worse, followed by hour of day, sunlight and the
+newest load (Figure 5). That fits how people use power: heating follows the temperature, daily routines set the
+shape, rooftop solar cuts the midday load. My biggest 2026 misses are weather
+extremes a day ahead, like 1,000 MW under on a hot June 10 afternoon (Table 2). Live, the big misses came from the
+day-ahead forecast: on Nov 25 HRRR ran 3 to 4&deg;F too warm and forecast sun on a rainy day, so I came in 300 to 400 MW
+low at midday, and on the morning of Dec 2 it went the other way (170 to 240 MW high). Thanksgiving and Black Friday
+were also missed, since the model sees only a few holidays.</p>
+
+<h2>Recommendation</h2>
+<p>Use my forecast for the next few hours and for reserve planning: the low and high are an honest band that holds
+the load about 8 hours in 10. For day-ahead decisions, check it against ISO's forecast, and lean on ISO when the
+weather forecast is uncertain or on holidays. Next I would fix the day-ahead weakness with a second weather source
+(the NWS forecast or more stations) and teach the model about holidays.</p>
+
+<div class="links"><b>Links:</b> GitHub fork: github.com/RamaAkach/energy-forecasting-dl &middot;
+Part 1 notebook: <span style="background:#ff0">[paste your Part 1 Colab share link]</span> &middot;
+Part 2 notebook: colab.research.google.com/github/RamaAkach/energy-forecasting-dl/blob/main/notebooks/FP2_Probabilistic_LSTM_Rama_Llama.ipynb</div>
+</div>
+
+<div class="appendix">
+<h2>Appendix</h2>
+
+<div class="tbl"><div class="cap">Table 1. Scores (HRRR weather forecasts as issued; from the Part 2 notebook, Parts 6 and 7)</div>
+<table>
+<tr><th>Forecast</th><th>Avg miss (MW)</th><th>Inside range</th><th>Width (MW)</th><th>CRPS (MW)</th><th>CRPS skill</th></tr>
+<tr><td>2025 validation: same hour yesterday</td><td>246.1</td><td>&ndash;</td><td>0</td><td>246.1</td><td>0.000</td></tr>
+<tr><td>2025 validation: my ensemble, widen 1.45 (trained 2023-2024)</td><td>91.1</td><td>81.3%</td><td>312</td><td>58.6</td><td>0.762</td></tr>
+<tr><td>2026 holdout: same hour yesterday</td><td>266.2</td><td>&ndash;</td><td>0</td><td>266.2</td><td>0.000</td></tr>
+<tr><td>2026 holdout: my ensemble, widen 1.45 (trained 2023-2025)</td><td>109.3</td><td>78.5%</td><td>333</td><td>69.0</td><td>0.741</td></tr>
+<tr><td>Same model, Aug 15 to Oct 15 2026 only</td><td>90.9</td><td>83.0%</td><td>299</td><td>56.6</td><td>0.781</td></tr>
+</table></div>
+
+<div class="fig half"><img src="figures/nb_cell13_1.png"><div class="cap"><b>Figure 1.</b> Loss curve of one network
+(trained 2023-2024, validated 2025). Validation loss is lowest at epoch 9; after that the network starts to overfit.</div></div>
+
+<div class="fig"><img src="figures/nb_cell16_2.png"><div class="cap"><b>Figure 2.</b> Calibrating the range on 2025:
+the lowest CRPS with at least 80% of hours inside is at widen 1.45.</div></div>
+
+<div class="fig"><img src="figures/nb_cell19_3.png"><div class="cap"><b>Figure 3.</b> 2026 holdout, actual vs
+expected, 1 hour and 24 hours ahead (blue = inside the range, orange = outside).</div></div>
+
+<div class="fig"><img src="figures/nb_cell20_4.png"><div class="cap"><b>Figure 4.</b> The hottest week of 2026: my
+80% range (blue band, issued 6 AM each day) against the actual load (black).</div></div>
+
+<div class="fig half"><img src="figures/nb_cell21_5.png"><div class="cap"><b>Figure 5.</b> Permutation importance on
+2026: how much worse the CRPS gets when one input is shuffled.</div></div>
+
+<div class="fig"><img src="figures/leaderboard_final_myrow.png"><div class="cap"><b>Figure 6.</b> My row in the
+leaderboard's grading window with the yardsticks (screenshot of the class leaderboard, updated Wed Dec 2, 7:41 PM ET;
+other students' rows hidden).</div></div>
+
+<div class="fig half"><img src="figures/leaderboard_myrange_1h.png"><div class="cap"><b>Figure 7.</b> Live, forecast
+made 1 hour before each hour: my range (blue band), expected value (blue line), actual load (black); red dots are hours
+outside the range. Screenshot of the leaderboard's hour-by-hour chart.</div></div>
+
+<div class="fig half"><img src="figures/leaderboard_myrange_24h.png"><div class="cap"><b>Figure 8.</b> The same hours,
+forecast made 24 hours ahead. The misses on Tuesday evening and Wednesday midday come from the day-ahead weather forecast.</div></div>
+
+<div class="tbl"><div class="cap">Table 2. My biggest 2026 misses (worst hour of each day; Part 2 notebook, Part 7)</div>
+<table>
+<tr><th>Miss</th><th>Hour (CT time)</th><th>Hours ahead</th><th>Actual (MW)</th><th>Expected (MW)</th><th>Low - high (MW)</th><th>Temp (&deg;F)</th></tr>
+<tr><td>Under-forecast</td><td>Wed Jun 10, 2 PM</td><td>23</td><td>4,903</td><td>3,903</td><td>3,709 - 4,087</td><td>85</td></tr>
+<tr><td>Under-forecast</td><td>Sun Jan 25, 12 PM</td><td>24</td><td>4,738</td><td>3,922</td><td>3,738 - 4,230</td><td>4</td></tr>
+<tr><td>Under-forecast</td><td>Sat Feb 7, 1 PM</td><td>24</td><td>4,305</td><td>3,524</td><td>3,238 - 3,867</td><td>9</td></tr>
+<tr><td>Under-forecast</td><td>Sat Jul 4, 6 PM</td><td>22</td><td>5,595</td><td>4,962</td><td>4,579 - 5,386</td><td>91</td></tr>
+<tr><td>Under-forecast</td><td>Thu Mar 19, 2 PM</td><td>24</td><td>3,378</td><td>2,748</td><td>2,416 - 3,185</td><td>37</td></tr>
+<tr><td>Over-forecast</td><td>Wed Jul 15, 7 PM</td><td>23</td><td>4,570</td><td>5,566</td><td>5,273 - 5,940</td><td>78</td></tr>
+<tr><td>Over-forecast</td><td>Fri Apr 3, 2 PM</td><td>16</td><td>2,114</td><td>3,014</td><td>2,677 - 3,357</td><td>56</td></tr>
+<tr><td>Over-forecast</td><td>Sat Jul 18, 4 PM</td><td>3</td><td>3,465</td><td>4,248</td><td>3,859 - 4,604</td><td>72</td></tr>
+<tr><td>Over-forecast</td><td>Tue Apr 7, 10 AM</td><td>8</td><td>2,468</td><td>3,242</td><td>2,860 - 3,515</td><td>42</td></tr>
+<tr><td>Over-forecast</td><td>Tue Mar 24, 2 PM</td><td>18</td><td>1,963</td><td>2,698</td><td>2,440 - 3,143</td><td>45</td></tr>
+</table></div>
+
+<div class="tbl"><div class="cap">Table 3. What I tried (2025 validation, HRRR as issued; CRPS in MW, lower is better;
+single networks unless noted)</div>
+<table>
+<tr><th>Change</th><th>Before</th><th>After</th><th>Kept?</th></tr>
+<tr><td>Five networks averaged instead of one</td><td>about 62 to 65</td><td>58.5</td><td>Yes</td></tr>
+<tr><td>Sunlight (HRRR solar) as an input</td><td>67.3 without</td><td>64.6 with</td><td>Yes</td></tr>
+<tr><td>GRU instead of LSTM</td><td>67.5 (LSTM)</td><td>64.6 (GRU)</td><td>Yes</td></tr>
+<tr><td>Train through 2025 instead of 2024 (scored on Aug-Oct 2026)</td><td>64.6</td><td>56.6</td><td>Yes (final model through Oct 2026)</td></tr>
+<tr><td>Pool the 3 newest HRRR runs (FP2 option C)</td><td>58.6</td><td>57.7</td><td>Yes (live since Nov 27)</td></tr>
+<tr><td>More airports (CT average, JFK, Boston)</td><td>60.2</td><td>61.2</td><td>No</td></tr>
+<tr><td>Holiday flags (past days off, Black Friday)</td><td>62.7</td><td>63.1</td><td>No (a tie)</td></tr>
+<tr><td>Sunlight computed from cloud cover instead of HRRR's</td><td>60.2</td><td>62.4</td><td>No</td></tr>
+<tr><td>Perfect weather instead of the forecast (not possible live)</td><td>64.6</td><td>56.5</td><td>What the forecast costs</td></tr>
+</table></div>
+</div>
+</body>
+</html>
