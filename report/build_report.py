@@ -182,35 +182,35 @@ item("nb_cell13_1.png", "**Figure 1.** Loss curve of one network (trained 2023-2
      "is lowest at epoch 9; after that the network overfits.", 3.6)
 item("nb_cell16_2.png", "**Figure 2.** Calibrating the range on 2025: the lowest CRPS with at least 80% of hours inside "
      "is at widen 1.45.", 4.6)
-item("nb_table_2025.png", "**Table 1.** 2025 validation (notebook Part 6 output).", 5.4)
-item("nb_table_2026.png", "**Table 2.** The one look at 2026 (notebook Part 7 output).", 5.4)
+item("nb_table_2025.png", "**Table 1.** 2025 validation (notebook Part 6 output).", 6.4)
+item("nb_table_2026.png", "**Table 2.** The one look at 2026 (notebook Part 7 output).", 6.4)
 item("nb_cell19_3.png", "**Figure 3.** 2026 holdout, actual vs expected load, 1 and 24 hours ahead (blue = inside the "
-     "range, orange = outside).", 6.3, new_page=True)
+     "range, orange = outside).", 6.3)
 item("nb_cell20_4.png", "**Figure 4.** The hottest week of 2026: my 80% range (blue band, issued 6 AM each day) against "
      "the actual load (black).", 6.5)
 item("nb_cell21_5.png", "**Figure 5.** Permutation importance on 2026: how much worse the CRPS gets when one input is "
      "shuffled.", 4.6)
-item("nb_table_misses.png", "**Table 3.** My biggest 2026 misses, worst hour of each day (notebook Part 7 output).", 6.5,
-     new_page=True)
+item("nb_table_misses.png", "**Table 3.** My biggest 2026 misses, worst hour of each day (notebook Part 7 output).", 6.2)
 item("leaderboard_final_user.png", "**Figure 6.** The final-project grading window on the class leaderboard, Fri Dec 4, "
      "5:41 PM ET (my screenshot; other students' names blurred).", 6.0)
 item("live_week.png", "**Figure 7.** My live week, hour by hour, 1 hour and 24 hours ahead (drawn from the leaderboard's "
-     "hourly numbers for my model; red dots = actual load outside my range).", 7.0, new_page=True)
+     "hourly numbers for my model; red dots = actual load outside my range).", 7.0)
 item("live_race.png", "**Figure 8.** My CRPS skill and rank in the grading window each time I checked the leaderboard, "
-     "next to the #1 student, the class median and ISO New England.", 5.2)
-item("nb_your_turn.png", "**Table 4.** Every experiment I tried, including the ones that lost (notebook, Your turn).", 6.9,
-     new_page=True)
+     "next to the #1 student, the class median and ISO New England.", 5.6)
+item("nb_your_turn.png", "**Table 4.** Every experiment I tried, including the ones that lost (notebook, Your turn).", 6.4)
 para("**Table 5.** The settings I changed while live, each a dated cell in my notebook with its printed output "
-     "(Parts 10 to 13).", size=10, after=4, before=0).paragraph_format.page_break_before = True
+     "(Parts 10 to 13).", size=10, after=4, before=0).paragraph_format.keep_with_next = True
 for part in ["10", "11", "12", "13"]:
-    doc.add_picture(os.path.join(FIG, f"nb_part{part}.png"), width=Inches(5.8))
+    doc.add_picture(os.path.join(FIG, f"nb_part{part}.png"), width=Inches(6.6))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    doc.add_picture(os.path.join(FIG, f"nb_part{part}_out.png"), width=Inches(5.8))
+    doc.add_picture(os.path.join(FIG, f"nb_part{part}_out.png"), width=Inches(6.6))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
     doc.paragraphs[-1].paragraph_format.space_after = Pt(4)
 
 out = os.path.join(HERE, "Rama_Akach_OPIM5509_Final_Report.docx")
 doc.save(out)
-subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", HERE, out], check=True,
+PDF_FILTER = ('pdf:writer_pdf_Export:{"UseLosslessCompression":{"type":"boolean","value":"true"},'
+              '"ReduceImageResolution":{"type":"boolean","value":"false"}}')   # keep images sharp
+subprocess.run(["soffice", "--headless", "--convert-to", PDF_FILTER, "--outdir", HERE, out], check=True,
                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 print("saved", out, "and the PDF")

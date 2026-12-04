@@ -17,8 +17,14 @@ const SHOTS = [
 ];
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1100, height: 1000 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 860, height: 1000 }, deviceScaleFactor: 3 });
   await page.goto('file://' + path.resolve(html), { waitUntil: 'load' });
+  // larger, darker text so the tables stay readable when placed in the report
+  await page.addStyleTag({ content: `
+    .jp-RenderedMarkdown, .jp-RenderedMarkdown td, .jp-RenderedMarkdown th { font-size: 16px !important; color: #000 !important; }
+    .jp-RenderedMarkdown h2 { font-size: 21px !important; }
+    table.dataframe, table.dataframe td, table.dataframe th { font-size: 16px !important; color: #000 !important; }
+    .jp-OutputArea-output pre { font-size: 14px !important; color: #000 !important; }` });
   const cells = page.locator('.jp-Cell');
   for (const [i, kind, name] of SHOTS) {
     const cell = cells.nth(i);
