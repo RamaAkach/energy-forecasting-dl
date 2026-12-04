@@ -1,11 +1,11 @@
-"""Builds the final project report as Word (.docx, Times New Roman 12 pt) and PDF.
-python report/build_report.py   (PDF via LibreOffice: soffice must be installed)
-To update on Friday: re-run node report/screenshot_leaderboard.js, change LIVE below, re-run this script."""
+"""Builds the final project report as Word (.docx, Times New Roman 12 pt) and PDF (via LibreOffice).
+python report/build_report.py
+Every figure and table is a real output: notebook figures and output tables (notebook_screenshots.js), my leaderboard
+screenshot, and charts drawn only from the leaderboard's hourly numbers (live_week_charts.py)."""
 import os, subprocess
 from docx import Document
-from docx.enum.section import WD_SECTION
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -17,48 +17,43 @@ AUTHOR = "Rama Akach"
 NICKNAME = "Rama llama"
 COURSE = "OPIM 5509: Introduction to Deep Learning, UConn"
 PROFESSOR = "Dr. Dave Wanik"
-DATE = "December 4, 2026"
-PART1_LINK = "[paste your Part 1 Colab share link]"
-PART2_LINK = "colab.research.google.com/github/RamaAkach/energy-forecasting-dl/blob/main/notebooks/FP2_Probabilistic_LSTM_Rama_Llama.ipynb"
-REPO_LINK = "github.com/RamaAkach/energy-forecasting-dl"
-
-# ---- Live numbers from the leaderboard: update these on Friday ----
-LIVE = {
-    "as_of": "Wed Dec 2, 7:41 PM ET",
-    "window": "Nov 30 to Dec 2",
-    "rank": "4", "students": "48",
-    "skill": "79.6%", "crps": "44.6", "inside": "72%",
-    "iso_skill": "71.1%", "iso_crps": "63.1",
-    "median_skill": "76.5%", "median_crps": "51.3",
-    "yesterday_crps": "218.8",
-    "avg_miss": "85", "width": "253", "iso_miss": "56",
-    "crps_1h": "35", "crps_24h": "56",
-}
+DATE = "December 7, 2026"
+LINKS = [("GitHub fork", "https://github.com/RamaAkach/energy-forecasting-dl"),
+         ("Part 1 notebook", "https://colab.research.google.com/drive/1EOltwzHvtB1ovF19mE-5MRYtXN39LizC?usp=sharing"),
+         ("Part 2 notebook", "https://colab.research.google.com/github/RamaAkach/energy-forecasting-dl/blob/main/notebooks/"
+                             "FP2_Probabilistic_LSTM_Rama_Llama.ipynb")]
 
 doc = Document()
 sec = doc.sections[0]
 sec.page_width, sec.page_height = Inches(8.5), Inches(11)
 sec.left_margin = sec.right_margin = Inches(0.75)
-sec.top_margin = sec.bottom_margin = Inches(0.6)
-
+sec.top_margin = sec.bottom_margin = Inches(0.55)
 normal = doc.styles["Normal"]
 normal.font.name = "Times New Roman"
 normal.font.size = Pt(12)
 normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-pf = normal.paragraph_format
-pf.space_before, pf.space_after, pf.line_spacing = Pt(0), Pt(2), 1.0
-for name in ["List Bullet", "Caption", "Table Grid"]:
-    try:
-        st = doc.styles[name]
-        st.font.name = "Times New Roman"
-    except KeyError:
-        pass
+normal.paragraph_format.space_before, normal.paragraph_format.space_after = Pt(0), Pt(1)
+normal.paragraph_format.line_spacing = 1.0
+doc.styles["List Bullet"].font.name = "Times New Roman"
 
 
-def para(text="", bold=False, size=None, align=None, after=None, before=None, italic=False, color=None):
+def add_runs(p, text, bold=False, size=None, italic=False):
+    """**double stars** make bold runs inside a paragraph"""
+    for i, part in enumerate(text.split("**")):
+        if part:
+            r = p.add_run(part)
+            r.bold = bold or (i % 2 == 1)
+            r.italic = italic
+            r.font.name = "Times New Roman"
+            if size:
+                r.font.size = Pt(size)
+    return p
+
+
+def para(text="", bold=False, size=None, align=None, after=None, before=None):
     p = doc.add_paragraph()
     if text:
-        add_runs(p, text, bold=bold, size=size, italic=italic, color=color)
+        add_runs(p, text, bold=bold, size=size)
     if align is not None:
         p.alignment = align
     if after is not None:
@@ -68,38 +63,21 @@ def para(text="", bold=False, size=None, align=None, after=None, before=None, it
     return p
 
 
-def add_runs(p, text, bold=False, size=None, italic=False, color=None):
-    """**double stars** make bold runs inside a paragraph"""
-    parts = text.split("**")
-    for i, part in enumerate(parts):
-        if not part:
-            continue
-        r = p.add_run(part)
-        r.bold = bold or (i % 2 == 1)
-        r.italic = italic
-        r.font.name = "Times New Roman"
-        if size:
-            r.font.size = Pt(size)
-        if color:
-            r.font.color.rgb = RGBColor(*color)
-    return p
-
-
 def heading(text):
-    p = para(text, bold=True, before=5, after=1)
+    p = para(text, bold=True, before=4, after=1)
+    p.paragraph_format.keep_with_next = True
     return p
 
 
 def bullet(text):
     p = doc.add_paragraph(style="List Bullet")
     add_runs(p, text)
-    p.paragraph_format.space_after = Pt(1)
+    p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.left_indent = Inches(0.25)
     return p
 
 
 def rule(p):
-    """a thin line under a paragraph"""
     pPr = p._p.get_or_add_pPr()
     bdr = OxmlElement("w:pBdr")
     bottom = OxmlElement("w:bottom")
@@ -109,156 +87,127 @@ def rule(p):
     pPr.append(bdr)
 
 
-L = LIVE
+def hyperlink(p, text, url, size=None):
+    """a real, clickable link (blue, underlined)"""
+    r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    h = OxmlElement("w:hyperlink"); h.set(qn("r:id"), r_id)
+    r = OxmlElement("w:r"); rPr = OxmlElement("w:rPr")
+    fonts = OxmlElement("w:rFonts")
+    for a in ("w:ascii", "w:hAnsi", "w:cs"):
+        fonts.set(qn(a), "Times New Roman")
+    color = OxmlElement("w:color"); color.set(qn("w:val"), "1F4E9A")
+    u = OxmlElement("w:u"); u.set(qn("w:val"), "single")
+    rPr.extend([fonts, color, u])
+    if size:
+        sz = OxmlElement("w:sz"); sz.set(qn("w:val"), str(int(size * 2))); rPr.append(sz)
+    r.append(rPr)
+    t = OxmlElement("w:t"); t.text = text; r.append(t)
+    h.append(r); p._p.append(h)
+
+
 # ------------------------------------------------ page 1: the report ------------------------------------------------
 para("Should Connecticut's Grid Operator Trust My Load Forecast?", bold=True, size=15,
-     align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
+     align=WD_ALIGN_PARAGRAPH.CENTER, after=1)
 para(f"{AUTHOR}  |  Leaderboard nickname: {NICKNAME}", align=WD_ALIGN_PARAGRAPH.CENTER, after=0, size=11)
-p = para(f"{COURSE}  |  Professor: {PROFESSOR}  |  {DATE}", align=WD_ALIGN_PARAGRAPH.CENTER, after=4, size=11)
+p = para(f"{COURSE}  |  Professor: {PROFESSOR}  |  {DATE}", align=WD_ALIGN_PARAGRAPH.CENTER, after=3, size=11)
 rule(p)
 
 heading("Summary")
-para("My model forecasts Connecticut's load for each of the next 24 hours, with a low and a high that should catch "
-     "the actual load 8 hours in 10.", after=1)
-bullet(f"**Live ({L['window']}):** rank {L['rank']} of {L['students']}, CRPS skill {L['skill']}, ahead of ISO New "
-       f"England ({L['iso_skill']}) and the class median range ({L['median_skill']}) (Figure 6).")
-bullet("**2026 holdout test:** CRPS skill 0.741, versus 0.64 to 0.68 for the course notebooks (Table 1).")
+para("My Keras model forecasts Connecticut's load for the next 24 hours with an 80% range (low to high).", after=0)
+bullet("**Live (Nov 30 to Dec 4):** **3rd of 48** students, CRPS skill **75.4%** (the #1 student 78.3%), ahead of the class "
+       "median range (71.8%) and ISO New England (61.8%) (Figure 6).")
+bullet("**2026 holdout test:** CRPS skill 0.741, versus 0.64 to 0.68 for the course notebooks (Table 2).")
 
-heading("1. My Network")
-bullet("**Inputs:** the past week of load (168 hours), and for each of the next 24 hours the HRRR weather forecast at "
-       "Bradley (temperature, dew point, humidity, wind, clouds, sunlight), the calendar, and three load anchors: same "
-       "hour yesterday, same hour last week and the newest hour.")
-bullet("**Layers:** a Conv1D and a GRU (128 units) read the past week, a second GRU walks through the next 24 hours, "
-       "and Dense layers give the 10th, 50th and 90th percentile for each hour. Five networks are averaged inside one "
-       "Keras model.")
-bullet("**Loss and training:** the pinball loss (it adds up to the leaderboard's CRPS), trained on HRRR forecasts as "
-       "issued, since live the model only sees forecasts. Validation loss is lowest at epoch 9, then rises while "
-       "training loss keeps falling (overfitting, Figure 1), so each network trains 12 epochs.")
-bullet("**Calibration:** I widened the range until 80% of 2025 hours landed inside (widen 1.45, Figure 2).")
-bullet("**Scores:** 2025 CRPS 58.6 MW (skill 0.762); 2026 holdout 69.0 MW (skill 0.741, 78.5% inside). The live model "
-       "trains through Oct 2026 because load drifts: training through 2025 instead of 2024 cut the Aug to Oct 2026 CRPS "
-       "from 64.6 to 56.6 MW. Other ideas I tried are in Table 3.")
+heading("1. My Network and Why I Shipped It")
+bullet("**Inputs:** the past week of load; for each next hour, the HRRR forecast at Bradley (temperature, dew point, "
+       "humidity, wind, clouds, sunlight), the calendar and load anchors (same hour yesterday, last week, newest hour).")
+bullet("**Layers and loss:** Conv1D + GRU(128) read the past week, a second GRU walks the next 24 hours, Dense layers give "
+       "the 10th, 50th and 90th percentile; five networks are averaged in one model. Pinball loss, trained on HRRR "
+       "forecasts as issued. Validation loss is lowest at epoch 9, then rises (overfitting, Figure 1): 12 epochs each.")
+bullet("**Calibration and scores:** widen 1.45 puts 80% of 2025 hours inside (Figure 2). 2025 CRPS 58.6 MW (skill "
+       "0.762); 2026 holdout 69.0 MW (skill 0.741, 78.5% inside) (Tables 1 and 2).")
+bullet("**Why this model:** every idea was tested the same way (Table 4). Five networks (-5 MW), sunlight (-3 MW), GRU "
+       "and the newest training data (-8 MW) won; airports, holiday flags and cloud-based sunlight lost or tied.")
 
 heading("2. Live Results")
-para(f"In the grading window (Figure 6) my CRPS is {L['crps']} MW with {L['inside']} of hours inside my range, against "
-     f"{L['iso_crps']} MW for ISO New England, {L['median_crps']} MW for the class median and {L['yesterday_crps']} MW "
-     f"for same hour yesterday. Since Nov 21 my average miss is {L['avg_miss']} MW with a {L['width']} MW range (ISO: "
-     f"{L['iso_miss']} MW, no range). Live CRPS is lower than my 2026 test (69.0) because the test year has summer heat "
-     f"waves. The test already used real weather forecasts, so the forecast's cost shows by lead time: about "
-     f"{L['crps_1h']} MW one hour ahead versus {L['crps_24h']} MW a day ahead (Figures 7 and 8). During the week I "
-     f"changed only settings, never the network (notebook Parts 10 to 13).", after=1)
+para("Grading window: CRPS 42.0 MW, 78% of hours inside, against 48.0 MW for the class median, 65.2 MW for ISO New "
+     "England and 170.4 MW for same hour yesterday (Figure 6). Figure 7 tracks every hour:", after=0)
+bullet("**Did well:** one hour ahead, CRPS about 36 MW every day (average miss 53 MW, 88% inside); I was 2nd by "
+       "Tuesday (Figure 8).")
+bullet("**Missed:** a day ahead (CRPS 46 MW, 77% inside), I ran 60 to 70 MW low on Monday and Tuesday (up to 185 MW at "
+       "the evening peaks) and up to 240 MW high on Wednesday midday, when HRRR's sun and clouds were wrong. Day-ahead "
+       "CRPS improved from 54 MW on Monday to 41 MW by Thursday and Friday.")
+bullet("**Range:** 78% inside overall. Live I changed only settings, never the network (Table 5): pooling three HRRR "
+       "runs, then the width (1.0 was too narrow at 72% inside, so I went back to 1.2).")
+bullet("**Test vs live:** 42.0 live vs 69.0 on the 2026 test, which has summer heat waves; the weather forecast's cost "
+       "shows by lead time: 36 MW one hour ahead vs 46 MW a day ahead.")
 
 heading("3. What Drives It and Where It Fails")
-bullet("**Top inputs (Figure 5):** temperature and dew point (the CRPS gets about 200 MW worse when they are shuffled), "
-       "then hour of day, sunlight and the newest load. Heating follows temperature, daily routines set the shape, and "
-       "rooftop solar cuts the midday load.")
-bullet("**Biggest misses:** in 2026, weather extremes a day ahead, like 1,000 MW under on a hot June 10 afternoon "
-       "(Table 2). Live, on Nov 25 HRRR ran 3 to 4°F too warm and forecast sun on a rainy day, so I came in 300 to "
-       "400 MW low at midday; on Dec 2 it went the other way (170 to 240 MW high). Thanksgiving was missed too.")
+bullet("**Top inputs (Figure 5):** temperature and dew point (~200 MW worse when shuffled), then hour of day, sunlight "
+       "and the newest load: heating follows temperature, routines set the shape, solar cuts midday load.")
+bullet("**Biggest misses:** weather extremes a day ahead (1,000 MW under on hot June 10, 2026; Table 3) and wrong "
+       "day-ahead weather live (Nov 25: HRRR 3 to 4°F too warm, sun forecast on a rainy day).")
 
 heading("4. Recommendation")
-bullet("**Use my forecast** for the next few hours and for reserve planning: the low and high hold the load about 8 "
-       "hours in 10.")
-bullet("**For day-ahead decisions,** check it against ISO's forecast and lean on ISO when the weather forecast is "
-       "uncertain or on holidays. **Next** I would add a second weather source (NWS or more stations) and holidays.")
+bullet("**Use my forecast** for the next few hours and for reserve planning: its low and high held the load 78% of hours.")
+bullet("**Day ahead,** compare it with ISO's forecast and lean on ISO on holidays or uncertain weather. **Next:** a "
+       "second weather source (NWS or more stations) and holiday inputs.")
 
-p = para(after=0, before=4)
-add_runs(p, f"**Links:** GitHub fork: {REPO_LINK}  |  Part 1 notebook: ", size=9)
-r = p.add_run(PART1_LINK); r.font.size = Pt(9); r.font.highlight_color = 7  # yellow until filled in
-add_runs(p, f"  |  Part 2 notebook: {PART2_LINK}", size=9)
+p = para(after=0, before=3)
+add_runs(p, "**Links:** ", size=10)
+for i, (name, url) in enumerate(LINKS):
+    if i:
+        add_runs(p, "  |  ", size=10)
+    hyperlink(p, name, url, size=10)
 
 # ------------------------------------------------ appendix ------------------------------------------------
-p = para("Appendix: Figures and Tables", bold=True, size=14, after=6)
+p = para("Appendix: Figures and Tables", bold=True, size=14, after=4)
 p.paragraph_format.page_break_before = True
+para("Every figure and table below is a real output: my Part 2 notebook's own figures and output tables, my leaderboard "
+     "screenshot, and two charts drawn only from the leaderboard's hourly numbers for my model.", size=10, after=8)
 
 
-def table(title, header, rows, widths=None, left=(0,), new_page=False):
-    """widths in inches; columns listed in left are left-aligned (text), the others right-aligned (numbers)"""
-    tp = para(title, bold=True, size=11, after=2)
-    tp.paragraph_format.page_break_before = new_page
-    tp.paragraph_format.keep_with_next = True
-    t = doc.add_table(rows=1, cols=len(header))
-    t.style = "Table Grid"
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    t.autofit = False
-    for i, h in enumerate(header):
-        c = t.rows[0].cells[i]; c.text = ""
-        add_runs(c.paragraphs[0], h, bold=True, size=10)
-    for row in rows:
-        cells = t.add_row().cells
-        for i, v in enumerate(row):
-            cells[i].text = ""
-            add_runs(cells[i].paragraphs[0], str(v), size=10)
-            if i not in left:
-                cells[i].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    for i in range(len(header)):
-        if i not in left:
-            t.rows[0].cells[i].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    if widths:
-        for i, w in enumerate(widths):
-            t.columns[i].width = Inches(w)
-        for row in t.rows:
-            for i, w in enumerate(widths):
-                row.cells[i].width = Inches(w)
-    para(after=8)
-
-
-def figure(file, caption, width=6.3):
+def item(file, caption, width, new_page=False):
+    """caption above (kept with the image), image centered"""
+    cp = para(after=2)
+    add_runs(cp, caption, size=10)
+    cp.paragraph_format.keep_with_next = True
+    cp.paragraph_format.page_break_before = new_page
     doc.add_picture(os.path.join(FIG, file), width=Inches(width))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p = para(after=10, align=WD_ALIGN_PARAGRAPH.LEFT)
-    add_runs(p, caption, size=10)
+    doc.paragraphs[-1].paragraph_format.space_after = Pt(10)
 
 
-table("Table 1. Scores with HRRR weather forecasts as issued (Part 2 notebook, Parts 6 and 7)",
-      ["Forecast", "Avg miss (MW)", "Inside range", "Width (MW)", "CRPS (MW)", "CRPS skill"],
-      [["2025 validation: same hour yesterday", "246.1", "–", "0", "246.1", "0.000"],
-       ["2025 validation: my ensemble, widen 1.45 (trained 2023-2024)", "91.1", "81.3%", "312", "58.6", "0.762"],
-       ["2026 holdout: same hour yesterday", "266.2", "–", "0", "266.2", "0.000"],
-       ["2026 holdout: my ensemble, widen 1.45 (trained 2023-2025)", "109.3", "78.5%", "333", "69.0", "0.741"],
-       ["Same model, Aug 15 to Oct 15 2026 only", "90.9", "83.0%", "299", "56.6", "0.781"]],
-      widths=[2.9, 0.8, 0.75, 0.75, 0.75, 0.75])
-figure("nb_cell13_1.png", "**Figure 1.** Loss curve of one network (trained 2023-2024, validated on 2025). Validation "
-       "loss is lowest at epoch 9; after that the network starts to overfit, so each network trains 12 epochs.", 4.6)
-figure("nb_cell16_2.png", "**Figure 2.** Calibrating the range on 2025: the lowest CRPS with at least 80% of hours "
-       "inside is at widen 1.45.", 6.0)
-figure("nb_cell19_3.png", "**Figure 3.** 2026 holdout, actual vs expected load, 1 hour and 24 hours ahead (blue = inside "
-       "the range, orange = outside).", 6.3)
-figure("nb_cell20_4.png", "**Figure 4.** The hottest week of 2026: my 80% range (blue band, issued 6 AM each day) "
-       "against the actual load (black).", 6.5)
-figure("nb_cell21_5.png", "**Figure 5.** Permutation importance on 2026: how much worse the CRPS gets when one input "
-       "is shuffled.", 5.0)
-figure("leaderboard_final_myrow.png", f"**Figure 6.** My row in the leaderboard's grading window with the yardsticks "
-       f"(screenshot of the class leaderboard, {L['as_of']}; other students' rows hidden).", 6.5)
-figure("leaderboard_myrange_1h.png", "**Figure 7.** Live, forecasts made 1 hour ahead: my range (blue band), expected "
-       "value (blue line) and the actual load (black); red dots are hours outside the range (leaderboard screenshot).", 4.8)
-figure("leaderboard_myrange_24h.png", "**Figure 8.** The same hours, forecasts made 24 hours ahead. The misses on "
-       "Tuesday evening and Wednesday midday come from the day-ahead weather forecast.", 4.8)
-table("Table 2. My biggest 2026 misses, worst hour of each day (Part 2 notebook, Part 7)",
-      ["Miss", "Hour (CT time)", "Hours ahead", "Actual (MW)", "Expected (MW)", "Low - high (MW)", "Temp (°F)"],
-      [["Under", "Wed Jun 10, 2 PM", 23, "4,903", "3,903", "3,709 - 4,087", 85],
-       ["Under", "Sun Jan 25, 12 PM", 24, "4,738", "3,922", "3,738 - 4,230", 4],
-       ["Under", "Sat Feb 7, 1 PM", 24, "4,305", "3,524", "3,238 - 3,867", 9],
-       ["Under", "Sat Jul 4, 6 PM", 22, "5,595", "4,962", "4,579 - 5,386", 91],
-       ["Under", "Thu Mar 19, 2 PM", 24, "3,378", "2,748", "2,416 - 3,185", 37],
-       ["Over", "Wed Jul 15, 7 PM", 23, "4,570", "5,566", "5,273 - 5,940", 78],
-       ["Over", "Fri Apr 3, 2 PM", 16, "2,114", "3,014", "2,677 - 3,357", 56],
-       ["Over", "Sat Jul 18, 4 PM", 3, "3,465", "4,248", "3,859 - 4,604", 72],
-       ["Over", "Tue Apr 7, 10 AM", 8, "2,468", "3,242", "2,860 - 3,515", 42],
-       ["Over", "Tue Mar 24, 2 PM", 18, "1,963", "2,698", "2,440 - 3,143", 45]],
-      widths=[0.7, 1.55, 0.75, 0.9, 1.0, 1.25, 0.75], left=(0, 1), new_page=True)
-table("Table 3. What I tried (2025 validation with HRRR as issued; CRPS in MW, lower is better; single networks unless noted)",
-      ["Change", "Before", "After", "Kept?"],
-      [["Five networks averaged instead of one", "about 62 to 65", "58.5", "Yes"],
-       ["Sunlight (HRRR solar) as an input", "67.3 without", "64.6 with", "Yes"],
-       ["GRU instead of LSTM", "67.5 (LSTM)", "64.6 (GRU)", "Yes"],
-       ["Train through 2025 instead of 2024 (scored on Aug-Oct 2026)", "64.6", "56.6", "Yes (live model through Oct 2026)"],
-       ["Pool the 3 newest HRRR runs (FP2 option C)", "58.6", "57.7", "Yes (live since Nov 27)"],
-       ["More airports (CT average, JFK, Boston)", "60.2", "61.2", "No"],
-       ["Holiday flags (past days off, Black Friday)", "62.7", "63.1", "No (a tie)"],
-       ["Sunlight computed from cloud cover instead of HRRR's", "60.2", "62.4", "No"],
-       ["Perfect weather instead of the forecast (not possible live)", "64.6", "56.5", "Shows what the forecast costs"]],
-      widths=[3.5, 1.15, 1.0, 1.35], left=(0, 3))
+item("nb_cell13_1.png", "**Figure 1.** Loss curve of one network (trained 2023-2024, validated on 2025): validation loss "
+     "is lowest at epoch 9; after that the network overfits.", 3.6)
+item("nb_cell16_2.png", "**Figure 2.** Calibrating the range on 2025: the lowest CRPS with at least 80% of hours inside "
+     "is at widen 1.45.", 4.6)
+item("nb_table_2025.png", "**Table 1.** 2025 validation (notebook Part 6 output).", 5.4)
+item("nb_table_2026.png", "**Table 2.** The one look at 2026 (notebook Part 7 output).", 5.4)
+item("nb_cell19_3.png", "**Figure 3.** 2026 holdout, actual vs expected load, 1 and 24 hours ahead (blue = inside the "
+     "range, orange = outside).", 6.3, new_page=True)
+item("nb_cell20_4.png", "**Figure 4.** The hottest week of 2026: my 80% range (blue band, issued 6 AM each day) against "
+     "the actual load (black).", 6.5)
+item("nb_cell21_5.png", "**Figure 5.** Permutation importance on 2026: how much worse the CRPS gets when one input is "
+     "shuffled.", 4.6)
+item("nb_table_misses.png", "**Table 3.** My biggest 2026 misses, worst hour of each day (notebook Part 7 output).", 6.5,
+     new_page=True)
+item("leaderboard_final_user.png", "**Figure 6.** The final-project grading window on the class leaderboard, Fri Dec 4, "
+     "5:41 PM ET (my screenshot; other students' names blurred).", 6.0)
+item("live_week.png", "**Figure 7.** My live week, hour by hour, 1 hour and 24 hours ahead (drawn from the leaderboard's "
+     "hourly numbers for my model; red dots = actual load outside my range).", 7.0, new_page=True)
+item("live_race.png", "**Figure 8.** My CRPS skill and rank in the grading window each time I checked the leaderboard, "
+     "next to the #1 student, the class median and ISO New England.", 5.2)
+item("nb_your_turn.png", "**Table 4.** Every experiment I tried, including the ones that lost (notebook, Your turn).", 6.9,
+     new_page=True)
+para("**Table 5.** The settings I changed while live, each a dated cell in my notebook with its printed output "
+     "(Parts 10 to 13).", size=10, after=4, before=0).paragraph_format.page_break_before = True
+for part in ["10", "11", "12", "13"]:
+    doc.add_picture(os.path.join(FIG, f"nb_part{part}.png"), width=Inches(5.8))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.add_picture(os.path.join(FIG, f"nb_part{part}_out.png"), width=Inches(5.8))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.paragraphs[-1].paragraph_format.space_after = Pt(4)
 
 out = os.path.join(HERE, "Rama_Akach_OPIM5509_Final_Report.docx")
 doc.save(out)
