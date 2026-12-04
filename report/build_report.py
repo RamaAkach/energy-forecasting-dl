@@ -125,28 +125,28 @@ bullet("**Layers and loss:** Conv1D + GRU(128) read the past week, a second GRU 
        "the 10th, 50th and 90th percentile; five networks are averaged in one model. Pinball loss, trained on HRRR "
        "forecasts as issued. Validation loss is lowest at epoch 9, then rises (overfitting, Figure 1): 12 epochs each.")
 bullet("**Calibration and scores:** widen 1.45 puts 80% of 2025 hours inside (Figure 2). 2025 CRPS 58.6 MW (skill "
-       "0.762); 2026 holdout 69.0 MW (skill 0.741, 78.5% inside) (Tables 1 and 2).")
+       "0.762); 2026 holdout 69.0 MW (skill 0.741, 78.5% inside) (Tables 1 and 2; Figures 3 and 4).")
 bullet("**Why this model:** every idea was tested the same way (Table 4). Five networks (-5 MW), sunlight (-3 MW), GRU "
        "and the newest training data (-8 MW) won; airports, holiday flags and cloud-based sunlight lost or tied.")
 
 heading("2. Live Results")
-para("Grading window: CRPS 42.0 MW, 78% of hours inside, against 48.0 MW for the class median, 65.2 MW for ISO New "
-     "England and 170.4 MW for same hour yesterday (Figure 6). Figure 7 tracks every hour:", after=0)
-bullet("**Did well:** one hour ahead, CRPS about 36 MW every day (average miss 53 MW, 88% inside); I was 2nd by "
-       "Tuesday (Figure 8).")
-bullet("**Missed:** a day ahead (CRPS 46 MW, 77% inside), I ran 60 to 70 MW low on Monday and Tuesday (up to 185 MW at "
-       "the evening peaks) and up to 240 MW high on Wednesday midday, when HRRR's sun and clouds were wrong. Day-ahead "
-       "CRPS improved from 54 MW on Monday to 41 MW by Thursday and Friday.")
-bullet("**Range:** 78% inside overall. Live I changed only settings, never the network (Table 5): pooling three HRRR "
-       "runs, then the width (1.0 was too narrow at 72% inside, so I went back to 1.2).")
-bullet("**Test vs live:** 42.0 live vs 69.0 on the 2026 test, which has summer heat waves; the weather forecast's cost "
-       "shows by lead time: 36 MW one hour ahead vs 46 MW a day ahead.")
+para("Grading window (Figure 6): CRPS 42.0 MW and 78% of hours inside my range; average miss 53 MW one hour ahead and "
+     "71 MW a day ahead, with a range about 220 to 250 MW wide. Yardsticks: class median CRPS 48.0 MW (92% inside, a "
+     "wider ~300 MW range), ISO New England 65.2 MW and same hour yesterday 170.4 MW (no range, so CRPS = average "
+     "miss). Figure 7 tracks every hour:", after=0)
+bullet("**Did well:** one hour ahead, CRPS about 36 MW every day and 88% inside; 2nd by Tuesday (Figure 8).")
+bullet("**Missed:** a day ahead (CRPS 46 MW, 77% inside): 60 to 70 MW low Monday and Tuesday, up to 240 MW high on "
+       "Wednesday midday, better by Thursday and Friday (41 MW). Live I changed only settings, never the network (Table 5).")
+bullet("**Test vs live:** 69.0 on the 2026 test (summer heat waves) vs 42.0 live; the weather forecast's cost shows by "
+       "lead time: 36 MW one hour ahead vs 46 MW a day ahead.")
 
 heading("3. What Drives It and Where It Fails")
 bullet("**Top inputs (Figure 5):** temperature and dew point (~200 MW worse when shuffled), then hour of day, sunlight "
        "and the newest load: heating follows temperature, routines set the shape, solar cuts midday load.")
-bullet("**Biggest misses:** weather extremes a day ahead (1,000 MW under on hot June 10, 2026; Table 3) and wrong "
-       "day-ahead weather live (Nov 25: HRRR 3 to 4°F too warm, sun forecast on a rainy day).")
+bullet("**Biggest under-forecasts (Table 3):** Jun 10, 2026, 2 PM, 1,000 MW low a day ahead (85\u00b0F heat beat the "
+       "forecast); live, Nov 25, when HRRR ran 3 to 4\u00b0F too warm and forecast sun on a rainy day.")
+bullet("**Biggest over-forecasts:** Jul 15, 2026, 7 PM, 1,000 MW high (a forecast hot evening that cooled to 78\u00b0F); "
+       "live, Wed Dec 2 midday, 240 MW high when the sun came out against HRRR's cloud forecast.")
 
 heading("4. Recommendation")
 bullet("**Use my forecast** for the next few hours and for reserve planning: its low and high held the load 78% of hours.")
