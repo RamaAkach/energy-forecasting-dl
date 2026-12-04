@@ -1,0 +1,762 @@
+[
+ {
+  "period": "year after train_end",
+  "widen": 0.9,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 61.0,
+  "inside": 60.2,
+  "skill": 0.752,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 0.95,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 60.5,
+  "inside": 62.7,
+  "skill": 0.754,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.0,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.9,
+  "inside": 65.1,
+  "skill": 0.756,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.05,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.5,
+  "inside": 67.3,
+  "skill": 0.758,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.1,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.2,
+  "inside": 69.5,
+  "skill": 0.76,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.15,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.9,
+  "inside": 71.5,
+  "skill": 0.761,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.2,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.7,
+  "inside": 73.4,
+  "skill": 0.761,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.25,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.6,
+  "inside": 75.2,
+  "skill": 0.762,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.3,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.5,
+  "inside": 76.8,
+  "skill": 0.762,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.35,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.5,
+  "inside": 78.4,
+  "skill": 0.762,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.4,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.5,
+  "inside": 79.9,
+  "skill": 0.762,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.45,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.6,
+  "inside": 81.3,
+  "skill": 0.762,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.5,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 58.8,
+  "inside": 82.6,
+  "skill": 0.761,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.55,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.0,
+  "inside": 83.8,
+  "skill": 0.76,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.6,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.2,
+  "inside": 84.9,
+  "skill": 0.759,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.65,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.5,
+  "inside": 85.9,
+  "skill": 0.758,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.7,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 59.8,
+  "inside": 86.9,
+  "skill": 0.757,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.75,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 60.1,
+  "inside": 87.9,
+  "skill": 0.756,
+  "base_mae": 246.1
+ },
+ {
+  "period": "year after train_end",
+  "widen": 1.8,
+  "n": 8736,
+  "mae": 91.1,
+  "crps": 60.5,
+  "inside": 88.7,
+  "skill": 0.754,
+  "base_mae": 246.1
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 0.9,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 58.4,
+  "inside": 59.6,
+  "skill": 0.747,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 0.95,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 57.8,
+  "inside": 62.1,
+  "skill": 0.75,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.0,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 57.3,
+  "inside": 64.3,
+  "skill": 0.752,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.05,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.9,
+  "inside": 66.3,
+  "skill": 0.754,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.1,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.5,
+  "inside": 68.4,
+  "skill": 0.756,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.15,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.2,
+  "inside": 70.6,
+  "skill": 0.757,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.2,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.0,
+  "inside": 72.4,
+  "skill": 0.758,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.25,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.8,
+  "inside": 74.2,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.3,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.7,
+  "inside": 75.9,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.35,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.6,
+  "inside": 77.5,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.4,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.6,
+  "inside": 78.9,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.45,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.7,
+  "inside": 80.2,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.5,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.8,
+  "inside": 81.4,
+  "skill": 0.759,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.55,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 55.9,
+  "inside": 82.6,
+  "skill": 0.758,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.6,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.1,
+  "inside": 83.6,
+  "skill": 0.758,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.65,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.3,
+  "inside": 84.8,
+  "skill": 0.757,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.7,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.5,
+  "inside": 85.8,
+  "skill": 0.756,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.75,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 56.8,
+  "inside": 86.9,
+  "skill": 0.754,
+  "base_mae": 231.0
+ },
+ {
+  "period": "Nov15-Dec15 2025",
+  "widen": 1.8,
+  "n": 720,
+  "mae": 87.3,
+  "crps": 57.1,
+  "inside": 87.9,
+  "skill": 0.753,
+  "base_mae": 231.0
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 0.9,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 70.3,
+  "inside": 50.3,
+  "skill": 0.728,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 0.95,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 69.4,
+  "inside": 52.5,
+  "skill": 0.732,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.0,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 68.6,
+  "inside": 54.7,
+  "skill": 0.735,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.05,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 67.8,
+  "inside": 57.0,
+  "skill": 0.738,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.1,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 67.2,
+  "inside": 59.1,
+  "skill": 0.74,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.15,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 66.6,
+  "inside": 61.2,
+  "skill": 0.743,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.2,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 66.0,
+  "inside": 63.4,
+  "skill": 0.745,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.25,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 65.6,
+  "inside": 65.4,
+  "skill": 0.747,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.3,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 65.2,
+  "inside": 67.4,
+  "skill": 0.748,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.35,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.9,
+  "inside": 69.1,
+  "skill": 0.749,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.4,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.6,
+  "inside": 70.8,
+  "skill": 0.75,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.45,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.4,
+  "inside": 72.4,
+  "skill": 0.751,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.5,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.2,
+  "inside": 74.0,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.55,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.1,
+  "inside": 75.4,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.6,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.1,
+  "inside": 76.8,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.65,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.0,
+  "inside": 78.1,
+  "skill": 0.753,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.7,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.1,
+  "inside": 79.5,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.75,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.1,
+  "inside": 80.7,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "recent Aug15-Oct15 2026",
+  "widen": 1.8,
+  "n": 1468,
+  "mae": 101.9,
+  "crps": 64.2,
+  "inside": 81.9,
+  "skill": 0.752,
+  "base_mae": 258.8
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 0.9,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 85.2,
+  "inside": 47.8,
+  "skill": 0.68,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 0.95,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 84.2,
+  "inside": 50.0,
+  "skill": 0.684,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.0,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 83.2,
+  "inside": 52.1,
+  "skill": 0.687,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.05,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 82.4,
+  "inside": 54.3,
+  "skill": 0.691,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.1,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 81.6,
+  "inside": 56.4,
+  "skill": 0.694,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.15,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 80.9,
+  "inside": 58.5,
+  "skill": 0.696,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.2,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 80.2,
+  "inside": 60.5,
+  "skill": 0.699,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.25,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 79.7,
+  "inside": 62.4,
+  "skill": 0.701,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.3,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 79.2,
+  "inside": 64.2,
+  "skill": 0.703,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.35,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 78.8,
+  "inside": 66.0,
+  "skill": 0.704,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.4,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 78.4,
+  "inside": 67.7,
+  "skill": 0.705,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.45,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 78.1,
+  "inside": 69.4,
+  "skill": 0.707,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.5,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.9,
+  "inside": 71.0,
+  "skill": 0.707,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.55,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.7,
+  "inside": 72.5,
+  "skill": 0.708,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.6,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.6,
+  "inside": 73.9,
+  "skill": 0.709,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.65,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.5,
+  "inside": 75.4,
+  "skill": 0.709,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.7,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.5,
+  "inside": 76.7,
+  "skill": 0.709,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.75,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.6,
+  "inside": 77.9,
+  "skill": 0.709,
+  "base_mae": 266.2
+ },
+ {
+  "period": "2026 Jan-Oct",
+  "widen": 1.8,
+  "n": 6892,
+  "mae": 121.0,
+  "crps": 77.6,
+  "inside": 79.1,
+  "skill": 0.708,
+  "base_mae": 266.2
+ }
+]
