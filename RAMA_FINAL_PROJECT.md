@@ -12,15 +12,13 @@ giving the 10th / 50th / 90th percentile of Connecticut load for each of the nex
 | **Load anchors** per future hour: same hour yesterday, same hour last week, newest hour | lets it copy yesterday's shape on calm days |
 | **5 networks averaged**, final fit on every hour through Oct 2026 | ~5 MW CRPS from averaging; newest data carries 2026's load shape |
 
-Numbers (validation 2025 with HRRR as issued, trained 2023-24): see `notebooks/FP_Final_Rama_Llama.ipynb` and the table
-in the chat summary.
+Numbers (validation 2025 with HRRR as issued, trained 2023-24) and every experiment: see
+`notebooks/FP2_Probabilistic_LSTM_Rama_Llama.ipynb` (my final notebook) and `research/`.
 
 ## Files
 * `notebooks/FP2_Probabilistic_LSTM_Rama_Llama.ipynb` — **submit this as the Part 2 notebook**: FP2's Parts 0-9 with
   my model; loads my three trained ensembles (`models/eval/`, `models/live/`) and recomputes every score and figure
   (Figure 1 loss curve ... Figure 5 permutation importance, biggest-misses table). `RETRAIN = True` retrains them.
-* `notebooks/FP_Final_Rama_Llama.ipynb` — the shorter train-from-scratch version (Colab, T4 GPU, ~15 min): data, the
-  `make_inputs` contract + check, network, 2025 calibration, 2026 test, final fit, ship.
 * `models/live/model.keras`, `models/live/model_card.json` — the trained model ready to ship.
 * `cloud_function/forecast-24h-dl/main.py` — `make_inputs_rama_v1` (word-for-word copy of the notebook's
   `make_inputs`), chosen when the card says `"feature_set": "rama_v1"`; the old FP1/FP2 path still works. HRRR
