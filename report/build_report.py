@@ -114,8 +114,8 @@ rule(p)
 
 heading("Summary")
 para("My Keras model forecasts Connecticut's load for the next 24 hours with an 80% range (low to high).", after=0)
-bullet("**Live (Nov 30 to Dec 4):** **3rd of 48** students, CRPS skill **75.4%** (the #1 student 78.3%), ahead of the class "
-       "median range (71.8%) and ISO New England (61.8%) (Figure 6).")
+bullet("**Live (Nov 30 to Dec 4):** **3rd of 48** students, final CRPS skill **75.9%** (the #1 student 78.8%), ahead of the "
+       "class median range (72.3%) and ISO New England (60.5%) (Figure 6).")
 bullet("**2026 holdout test:** CRPS skill 0.741, versus 0.64 to 0.68 for the course notebooks (Table 2).")
 
 heading("1. My Network and Why I Shipped It")
@@ -130,14 +130,14 @@ bullet("**Why this model:** every idea was tested the same way (Table 4). Five n
        "and the newest training data (-8 MW) won; airports, holiday flags and cloud-based sunlight lost or tied.")
 
 heading("2. Live Results")
-para("Grading window (Figure 6): CRPS 42.0 MW and 78% of hours inside my range; average miss 53 MW one hour ahead and "
-     "71 MW a day ahead, with a range about 220 to 250 MW wide. Yardsticks: class median CRPS 48.0 MW (92% inside, a "
-     "wider ~300 MW range), ISO New England 65.2 MW and same hour yesterday 170.4 MW (no range, so CRPS = average "
+para("Final grading window (Figure 6): CRPS 40.8 MW and 79% of hours inside my range; average miss 53 MW one hour ahead and "
+     "71 MW a day ahead, with a range about 220 to 250 MW wide. Yardsticks: class median CRPS 46.9 MW (92% inside, a "
+     "wider ~300 MW range), ISO New England 66.8 MW and same hour yesterday 169.3 MW (no range, so CRPS = average "
      "miss). Figure 7 tracks every hour:", after=0)
 bullet("**Did well:** one hour ahead, CRPS about 36 MW every day and 88% inside; 2nd by Tuesday (Figure 8).")
 bullet("**Missed:** a day ahead (CRPS 46 MW, 77% inside): 60 to 70 MW low Monday and Tuesday, up to 240 MW high on "
        "Wednesday midday, better by Thursday and Friday (41 MW). Live I changed only settings, never the network (Table 5).")
-bullet("**Test vs live:** 69.0 on the 2026 test (summer heat waves) vs 42.0 live; the weather forecast's cost shows by "
+bullet("**Test vs live:** 69.0 on the 2026 test (summer heat waves) vs 40.8 live; the weather forecast's cost shows by "
        "lead time: 36 MW one hour ahead vs 46 MW a day ahead.")
 
 heading("3. What Drives It and Where It Fails")
@@ -149,7 +149,7 @@ bullet("**Biggest over-forecasts:** Jul 15, 2026, 7 PM, 1,000 MW high (a forecas
        "live, Wed Dec 2 midday, 240 MW high when the sun came out against HRRR's cloud forecast.")
 
 heading("4. Recommendation")
-bullet("**Use my forecast** for the next few hours and for reserve planning: its low and high held the load 78% of hours.")
+bullet("**Use my forecast** for the next few hours and for reserve planning: its low and high held the load 79% of hours.")
 bullet("**Day ahead,** compare it with ISO's forecast and lean on ISO on holidays or uncertain weather. **Next:** a "
        "second weather source (NWS or more stations) and holiday inputs.")
 
@@ -192,7 +192,8 @@ item("nb_cell21_5.png", "**Figure 5.** Permutation importance on 2026: how much 
      "shuffled.", 4.6)
 item("nb_table_misses.png", "**Table 3.** My biggest 2026 misses, worst hour of each day (notebook Part 7 output).", 6.2)
 item("leaderboard_final_user.png", "**Figure 6.** The final-project grading window on the class leaderboard, Fri Dec 4, "
-     "5:41 PM ET (my screenshot; other students' names blurred).", 6.0)
+     "5:41 PM ET (my screenshot; other students' names blurred). Final frozen scores, through Fri 11 PM: CRPS skill "
+     "75.9%, CRPS 40.8 MW, 79% inside, still 3rd.", 6.0)
 item("live_week.png", "**Figure 7.** My live week, hour by hour, 1 hour and 24 hours ahead (drawn from the leaderboard's "
      "hourly numbers for my model; red dots = actual load outside my range).", 7.0)
 item("live_race.png", "**Figure 8.** My CRPS skill and rank in the grading window each time I checked the leaderboard, "
